@@ -1,13 +1,52 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import java.util.*;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Double> danhSach = new ArrayList<>();
+        int choice;
+
+        do {
+            System.out.println("\n--- MENU CHƯƠNG TRÌNH ---");
+            System.out.println("1. Nhập dữ liệu");
+            System.out.println("2. Tính tổng giá trị");
+            System.out.println("3. Tìm giá trị lớn nhất (Chức năng 3)");
+            System.out.println("0. Thoát");
+            System.out.print("Chọn chức năng: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Nhập số lượng phần tử: ");
+                    int n = sc.nextInt();
+                    for (int i = 0; i < n; i++) {
+                        System.out.print("Nhập giá trị thứ " + (i + 1) + ": ");
+                        danhSach.add(sc.nextDouble());
+                    }
+                    break;
+                case 2:
+                    double tong = 0;
+                    for (double giaTri : danhSach) tong += giaTri;
+                    System.out.println("=> Tổng là: " + tong);
+                    break;
+                case 3:
+                    // --- ĐÂY LÀ CHỨC NĂNG 3 ---
+                    if (danhSach.isEmpty()) {
+                        System.out.println("=> Danh sách trống!");
+                    } else {
+                        double max = danhSach.get(0);
+                        for (double giaTri : danhSach) {
+                            if (giaTri > max) {
+                                max = giaTri;
+                            }
+                        }
+                        System.out.println("=> Giá trị lớn nhất trong danh sách là: " + max);
+                    }
+                    break;
+                case 0:
+                    System.out.println("Tạm biệt!");
+                    break;
+            }
+        } while (choice != 0);
     }
 }
